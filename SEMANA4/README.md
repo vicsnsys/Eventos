@@ -17,15 +17,10 @@ projeto_banco_de_dados/
 ├── README.md
 ├── documentacao/
 │   ├── requisitos.pdf
-│   ├── requisitos.md
 │   ├── regras_de_negocio.pdf
-│   ├── regras_de_negocio.md
 │   ├── der.pdf
-│   ├── der.md
 │   ├── modelo_relacional.pdf
-│   ├── modelo_relacional.md
 │   ├── dicionario_de_dados.pdf
-│   └── dicionario_de_dados.md
 ├── sql/
 │   ├── 01_criacao.sql
 │   ├── 02_populacao.sql

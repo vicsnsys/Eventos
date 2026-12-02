@@ -1,4 +1,52 @@
 -- 03_consultas.sql
+
+--Alfredo Vicente : consultas 1 a 6
+
+-- 1. SELECT com WHERE e OR: eventos abertos ou planejados, ordenados pela data de início.
+SELECT nome, tipo, data_inicio, situacao
+FROM evento
+WHERE situacao = 'aberto' OR situacao = 'planejado'
+ORDER BY data_inicio;
+
+-- 2. AND e OR com parênteses: minicursos ou oficinas com mais de 20 vagas.
+SELECT titulo, tipo, vagas
+FROM atividade
+WHERE (tipo = 'minicurso' OR tipo = 'oficina')
+  AND vagas > 20
+ORDER BY vagas DESC;
+
+-- 3. IS NULL, ORDER BY e LIMIT: participantes sem telefone cadastrado, em ordem alfabética.
+SELECT nome, email, instituicao
+FROM participante
+WHERE telefone IS NULL
+ORDER BY nome
+LIMIT 10;
+
+-- 4. JOIN com três tabelas: participantes com inscrição confirmada em cada evento.
+SELECT pa.nome AS participante, e.nome AS evento, i.situacao
+FROM inscricao i
+JOIN participante pa ON pa.id_participante = i.id_participante
+JOIN evento e ON e.id_evento = i.id_evento
+WHERE i.situacao = 'confirmada'
+ORDER BY e.nome, pa.nome
+LIMIT 10;
+
+-- 5. JOIN: atividades com o nome do evento e os palestrantes que as conduzem.
+SELECT a.titulo AS atividade, e.nome AS evento, p.nome AS palestrante
+FROM atividade a
+JOIN evento e ON e.id_evento = a.id_evento
+JOIN atividade_palestrante ap ON ap.id_atividade = a.id_atividade
+JOIN palestrante p ON p.id_palestrante = ap.id_palestrante
+ORDER BY e.nome, a.titulo;
+
+-- 6. LEFT JOIN: todos os palestrantes e suas atividades; quem não conduz nenhuma aparece com NULL.
+SELECT p.nome AS palestrante, a.titulo AS atividade
+FROM palestrante p
+LEFT JOIN atividade_palestrante ap ON ap.id_palestrante = p.id_palestrante
+LEFT JOIN atividade a ON a.id_atividade = ap.id_atividade
+ORDER BY p.nome, a.titulo;
+
+
 -- Victor: consultas 7 a 12
 
 -- 7. COUNT e GROUP BY: total de inscritos por evento (inclui eventos sem inscritos, com zero).
